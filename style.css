@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   font-family: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
-  color: #292929;
+  color: #1f1f1e;
   background: #f8f6f2;
   line-height: 1.65;
 }
@@ -45,33 +45,136 @@ p { margin: 0; }
   color: #666;
   text-decoration: none;
 }
-.contact a:hover { color: #292929; background: #f2efe9; }
+.contact a:hover { color: #1f1f1e; background: #f2efe9; }
 .contact svg { display: block; width: 21px; height: 21px; }
 .cv-placeholder { margin-left: 8px; color: #666; font-size: 14px; }
 .cv-status { font-size: 12px; }
 
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+section {
+  min-width: 0;
   margin-top: 48px;
+  overflow-wrap: anywhere;
 }
 
-section { min-width: 0; overflow-wrap: anywhere; }
 ul { list-style: none; padding: 0; margin: 0; }
 li + li { margin-top: 8px; }
+.item-list li { border-bottom: 1px solid rgba(88, 72, 54, 0.1); }
+.item-list li + li { margin-top: 0; }
 
-a {
-  color: #285a89;
+.item-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.item-title {
+  flex-shrink: 0;
+  color: #1f1f1e;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
 
-a:hover { color: #173956; }
+.item-desc {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #585856;
+  transition: color 0.18s ease;
+}
+
+.item-link:hover .item-title,
+.item-link:focus-visible .item-title {
+  text-decoration: underline;
+}
+
+.item-link:hover .item-desc,
+.item-link:focus-visible .item-desc {
+  color: #1f1f1e;
+}
+
+a {
+  color: #1f1f1e;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease;
+}
+
+a:hover { color: #000; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.muted, li span { color: #666; }
+.muted { color: #585856; }
 footer { margin-top: auto; padding-top: 80px; color: #666; }
 footer small { font-size: 12px; }
+
+/* Article pages */
+.article-nav { margin-bottom: 32px; }
+.article-nav a {
+  font-size: 14px;
+  color: #585856;
+  text-decoration: none;
+}
+.article-nav a:hover { color: #1f1f1e; text-decoration: underline; }
+
+.article-header { margin-bottom: 36px; }
+.article-meta { margin-top: 10px; font-size: 14px; color: #585856; }
+
+.prose { line-height: 1.8; }
+.prose h2 { margin: 40px 0 14px; font-size: 21px; }
+.prose h3 { margin: 28px 0 10px; font-size: 18px; font-weight: 400; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; list-style: revert; }
+.prose li + li { margin-top: 6px; }
+.prose blockquote {
+  margin: 22px 0;
+  padding-left: 16px;
+  border-left: 2px solid rgba(88, 72, 54, 0.22);
+  color: #585856;
+}
+
+.prose svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  mix-blend-mode: multiply;
+}
+
+.prose pre,
+.prose code {
+  font-family: "Maple Mono Normal NL NF CN", "JetBrains Mono", "Cascadia Mono", Consolas, SFMono-Regular, Menlo, ui-monospace, monospace;
+}
+
+.prose pre {
+  margin: 22px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: #f5f2ec;
+  border: 1px solid rgba(88, 72, 54, 0.12);
+  border-radius: 4px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.prose :not(pre) > code {
+  padding: 1px 5px;
+  background: #f3efe7;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+
+.math-block {
+  margin: 20px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Muted paper-friendly syntax highlighting */
+.hljs-keyword, .hljs-type, .hljs-built_in { color: #7c3a2d; }
+.hljs-title, .hljs-title\.function_, .hljs-title\.class_ { color: #1f4e79; }
+.hljs-string, .hljs-number, .hljs-literal { color: #3a6b4c; }
+.hljs-comment { color: #8b8b88; font-style: italic; }
 
 @media (max-width: 560px) {
   main {
@@ -80,5 +183,6 @@ footer small { font-size: 12px; }
     border-right: none;
     box-shadow: none;
   }
-  .columns { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  section { margin-top: 36px; }
+  .item-link { flex-direction: column; gap: 2px; }
 }

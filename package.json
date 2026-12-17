@@ -1,0 +1,13 @@
+{
+  "name": "yuan-homepage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-writing.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "marked": "^15.0.7"
+  }
+}
